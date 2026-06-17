@@ -1,162 +1,376 @@
-# Autopsy AI
 
-AI-powered software auditing platform. Performs code review, test generation, security scanning, dependency analysis, and more — like having a senior engineer, QA lead, and security analyst review every line.
+🚀 Autopsy AI
 
-## Features
+Enterprise Repository Intelligence Platform Powered by AMD Instinct™ MI300X
 
-| Module | What It Does |
-|--------|-------------|
-| **Code Review** | SonarQube-style analysis: complexity, duplication, naming, best practices |
-| **Test Generation** | Auto-generates pytest/Jest/JUnit test suites with edge cases and security tests |
-| **Security Audit** | OWASP Top 10 scan with static regex + AI deep analysis, CWE mapping |
-| **Documentation** | Generates README.md and TECHNICAL_DOCS.md from source code |
-| **Repo Intelligence** | Clones a GitHub repo, detects tech stack, frameworks, architecture patterns |
-| **Dependency Scanner** | CVE lookup via OSV.dev API for npm/PyPI/Go packages |
-| **Branch Comparison** | Diffs two branches and flags new bugs, security issues, removed validations |
-| **Health Dashboard** | Overall code health score (0-100) with category breakdown |
-| **QA Scanner** | Maps source files to test files, finds missing/empty tests |
-| **DAST Simulator** | Discovers API endpoints and generates simulated attack scenarios |
-| **Code Analyzer** | Dead code detection, cyclomatic complexity, duplication, import graphs |
-| **Package Checker** | Checks PyPI/npm for outdated or deprecated packages |
-| **PR Integration** | Posts analysis results as GitHub PR comments |
-| **Report Export** | Downloadable HTML report with radar chart |
-| **Webhook Automation** | Receives GitHub push/PR events to trigger analysis |
+«AI-powered repository analysis, architecture discovery, security intelligence, and developer onboarding accelerated by locally hosted Large Language Models.»
 
-## Project Structure
+---
 
-```
-Autopsy-ai/
-├── backend/
-│   ├── main.py               # FastAPI entry point
-│   ├── ai_helper.py           # Multi-provider AI client (Gemini/OpenAI/Claude)
-│   ├── requirements.txt
-│   ├── .env.example           # Template for API keys
-│   ├── utils/
-│   │   ├── constants.py       # Shared constants
-│   │   ├── git_ops.py         # Git clone/parse helpers
-│   │   └── parsers.py         # JSON cleaning, manifest parsing
-│   └── routes/
-│       ├── reviewer.py        # POST /api/review/
-│       ├── tester.py          # POST /api/test/
-│       ├── bug_hunter.py      # POST /api/audit/
-│       ├── documenter.py      # POST /api/document/
-│       ├── repo_analyzer.py   # POST /api/repo/analyze
-│       ├── dependency_scanner.py  # POST /api/dependencies/scan
-│       ├── branch_comparator.py   # POST /api/branch/compare
-│       ├── dashboard.py       # POST /api/dashboard/generate
-│       ├── repo_qa_scanner.py # POST /api/qa/scan
-│       ├── dast_simulator.py  # POST /api/dast/scan
-│       ├── code_analyzer.py   # POST /api/analyze/*
-│       ├── package_checker.py # POST /api/packages/check
-│       ├── pr_integration.py  # POST /api/pr/comment
-│       ├── report_export.py   # POST /api/report/html
-│       └── webhook.py         # POST /api/webhook/github
+🏆 AMD + TCS AI Hackathon 2026 Submission
+
+Autopsy AI is an enterprise-grade Repository Intelligence Platform that enables engineering teams to understand, audit, secure, and document large codebases in minutes.
+
+The platform automatically analyzes repositories, discovers architecture patterns, identifies dependencies, generates onboarding documentation, detects security risks, and provides AI-powered insights through a unified dashboard.
+
+Unlike traditional AI-powered developer tools that rely on external API providers, Autopsy AI performs inference locally using Qwen3-Coder-30B-A3B-Instruct running directly on AMD Instinct™ MI300X GPUs.
+
+---
+
+ 🎯 Problem Statement
+
+Modern software repositories are:
+
+- Large and complex
+- Poorly documented
+- Distributed across multiple services
+- Difficult for new developers to understand
+- Time-consuming to audit and secure
+
+Organizations spend significant engineering effort on:
+
+- Developer onboarding
+- Architecture understanding
+- Security reviews
+- Documentation generation
+- Repository audits
+
+Autopsy AI reduces repository understanding from days to minutes using AI-powered repository intelligence.
+
+---
+
+ Core Features
+
+ Repository Intelligence
+
+- GitHub repository analysis
+- Technology stack detection
+- Architecture discovery
+- Framework identification
+- Dependency mapping
+- Service relationship analysis
+
+---
+
+ AI-Powered Code Understanding
+
+- Repository summarization
+- Architecture explanation
+- Developer onboarding guides
+- Technical documentation generation
+- Codebase Q&A
+
+---
+
+ Security Intelligence
+
+- OWASP-based security analysis
+- Secret detection
+- Configuration review
+- Dependency vulnerability assessment
+- Risk scoring
+
+---
+
+ AI Model Discovery
+
+- Detect AI models within repositories
+- Identify inference entry points
+- Analyze LLM integrations
+- Map AI architecture patterns
+
+---
+
+Engineering Intelligence Dashboard
+
+- Repository health insights
+- Architecture summaries
+- Security reports
+- AI-generated recommendations
+- Downloadable reports
+
+---
+
+ AMD Accelerated AI Architecture
+
+Infrastructure
+
+- AMD Developer Cloud
+- AMD Instinct™ MI300X
+- ROCm™ Software Stack
+
+---
+
+Local LLM Inference
+
+Model:
+
+Qwen/Qwen3-Coder-30B-A3B-Instruct
+
+Loaded using:
+
+AutoTokenizer
+AutoModelForCausalLM
+
+Accelerated with:
+
+device_map="auto"
+dtype=torch.bfloat16
+
+---
+
+ Innovation
+
+Traditional AI Developer Tools
+
+Frontend
+   ↓
+Backend
+   ↓
+OpenAI / Gemini / Claude API
+   ↓
+Response
+
+Limitations
+
+- API costs
+- Vendor lock-in
+- Internet dependency
+- Privacy concerns
+- Higher latency
+
+---
+
+Autopsy AI Approach
+
+Frontend
+   ↓
+FastAPI Backend
+   ↓
+Qwen3-Coder-30B
+   ↓
+AMD Instinct MI300X
+   ↓
+Response
+
+Benefits
+
+✅ No API costs
+
+✅ Enterprise privacy
+
+✅ Lower latency
+
+✅ Local inference
+
+✅ GPU accelerated execution
+
+✅ Production-ready deployment
+
+---
+
+ System Architecture
+
+                ┌─────────────────────┐
+                │     React Frontend  │
+                └──────────┬──────────┘
+                           │
+                           ▼
+
+                ┌─────────────────────┐
+                │     FastAPI API     │
+                └──────────┬──────────┘
+                           │
+
+       ┌───────────────────┼───────────────────┐
+       ▼                   ▼                   ▼
+
+┌──────────────┐   ┌──────────────┐   ┌──────────────┐
+│ Repo Scanner │   │ Security AI  │   │ AI Inspector │
+└──────────────┘   └──────────────┘   └──────────────┘
+
+                           │
+                           ▼
+
+             ┌─────────────────────────┐
+             │  Qwen3-Coder-30B-A3B    │
+             └───────────┬─────────────┘
+                         │
+                         ▼
+
+             ┌─────────────────────────┐
+             │ AMD Instinct MI300X GPU │
+             └─────────────────────────┘
+
+---
+
+ AMD Hackathon Contributions
+
+The original platform supported:
+
+- Google Gemini
+- OpenAI GPT
+- Anthropic Claude
+- OpenRouter
+
+via external API calls.
+
+For this hackathon we redesigned the AI layer.
+
+Local Model Integration
+
+Added:
+
+backend/qwen_local.py
+
+Responsibilities:
+
+- Model loading
+- Prompt formatting
+- Tokenization
+- Local inference
+- GPU execution
+
+---
+
+AI Routing Layer
+
+Modified:
+
+backend/ai_helper.py
+
+to route analysis requests directly to local inference rather than cloud APIs.
+
+---
+
+Performance Monitoring
+
+Implemented runtime metrics including:
+
+- Input Tokens
+- Output Tokens
+- Total Tokens
+- Generation Time
+- Throughput
+- GPU Memory Usage
+
+---
+
+ Technology Stack
+
+Frontend
+
+- React
+- Vite
+- Tailwind CSS
+
+Backend
+
+- FastAPI
+- Python
+
+AI & ML
+
+- Hugging Face Transformers
+- PyTorch
+- Qwen3-Coder-30B-A3B-Instruct
+- Sentence Transformers
+
+Vector & Knowledge Layer
+
+- ChromaDB
+- pgvector
+- SQLAlchemy
+
+Infrastructure
+
+- AMD Instinct™ MI300X
+- ROCm™
+
+---
+
+📁 Project Structure
+
+Autopsy-AI/
 ├── frontend/
-│   ├── index.html             # Single-page UI
-│   └── app.js                 # Frontend logic
-└── examples/
-    ├── sample.py              # Intentionally bad Python (for testing)
-    └── sample.js              # Intentionally bad JavaScript (for testing)
-```
+├── backend/
+│   ├── services/
+│   ├── main.py
+│   ├── ai_helper.py
+│   ├── qwen_local.py
+│   ├── test_qwen.py
+│   └── test_inference.py
+├── README.md
+└── requirements.txt
 
-## Quick Start
+---
 
-### 1. Clone and set up Python
+ Running the Project
 
-```bash
+Backend
+
 cd backend
-python3 -m venv venv
-source venv/bin/activate        # Windows: venv\Scripts\activate
+
 pip install -r requirements.txt
-```
 
-### 2. Configure API key
+uvicorn main:app --host 0.0.0.0 --port 8000
 
-Copy the example env file and add your key:
+Frontend
 
-```bash
-cp .env.example .env
-```
+cd frontend
 
-Then edit `.env` and uncomment one provider:
+npm install
 
-```env
-# Pick ONE (Gemini is free):
-GEMINI_API_KEY=your_key_here
-# OPENAI_API_KEY=your_key_here
-# ANTHROPIC_API_KEY=your_key_here
-```
+npm run dev
 
-Get a free Gemini key at: https://aistudio.google.com/app/apikey
+---
 
-#### GitHub Token (optional — needed for PR integration & private repos)
+ Business Impact
 
-1. Go to https://github.com/settings/tokens → **Generate new token (classic)**
-2. Select scopes: `repo`, `write:discussion`
-3. Generate, copy, and add to `.env`:
-   ```env
-   GITHUB_TOKEN=ghp_xxxxxxxxxxxx
-   ```
+Autopsy AI enables organizations to:
 
-#### GitHub Webhook Secret (optional — needed for webhook automation)
+- Reduce onboarding time
+- Improve developer productivity
+- Accelerate architecture reviews
+- Enhance repository visibility
+- Improve security posture
+- Enable AI-assisted engineering workflows
 
-1. Pick any random string (or generate one):
-   ```bash
-   openssl rand -hex 20
-   ```
-2. Add it to `.env`:
-   ```env
-   GITHUB_WEBHOOK_SECRET=your_generated_secret
-   ```
-3. In your GitHub repo → **Settings → Webhooks → Add webhook**
-   - Payload URL: `https://your-server/api/webhook/github`
-   - Content type: `application/json`
-   - Secret: paste the same string from step 1
-   - Events: select **Pushes** and **Pull requests**
+---
 
-### 3. Run
+ Future Roadmap
 
-```bash
-python main.py
-```
+- Multi-repository intelligence
+- Agentic repository exploration
+- Pull request review agents
+- CI/CD integration
+- Automated architecture diagrams
+- Knowledge graph generation
+- Enterprise governance workflows
 
-Open http://localhost:8000 for the UI, or http://localhost:8000/docs for the interactive API docs.
+---
 
-## API Endpoints
+Team
 
-| Method | Endpoint | Description |
-|--------|----------|-------------|
-| POST | `/api/review/` | Code quality review |
-| POST | `/api/test/` | Test suite generation |
-| POST | `/api/audit/` | Security vulnerability scan |
-| POST | `/api/document/` | Documentation generation |
-| POST | `/api/repo/analyze` | Full repository intelligence |
-| POST | `/api/repo/scan-files` | Lightweight file scan (no AI) |
-| POST | `/api/dependencies/scan` | Dependency CVE scan |
-| POST | `/api/branch/compare` | Branch diff analysis |
-| POST | `/api/dashboard/generate` | Code health dashboard |
-| POST | `/api/qa/scan` | Test coverage mapping |
-| POST | `/api/dast/scan` | Simulated DAST |
-| POST | `/api/analyze/full-analysis` | Dead code + metrics + linting |
-| POST | `/api/analyze/dead-code` | Unused imports/functions |
-| POST | `/api/analyze/metrics` | Complexity and duplication |
-| POST | `/api/analyze/imports` | Import dependency graph |
-| POST | `/api/analyze/lint` | Framework-specific linting |
-| POST | `/api/packages/check` | Outdated package detection |
-| POST | `/api/pr/comment` | Post results to GitHub PR |
-| POST | `/api/report/html` | Download HTML report |
-| POST | `/api/webhook/github` | GitHub webhook receiver |
-| GET | `/health` | Server status |
+AMD + TCS AI Hackathon 2026
 
-## Tech Stack
+Repository:
 
-| Technology | Purpose |
-|------------|---------|
-| Python 3.10+ | Backend |
-| FastAPI | Async web framework with auto-generated docs |
-| Uvicorn | ASGI server |
-| httpx | Async HTTP client |
-| Pydantic | Request/response validation |
-| Gemini / OpenAI / Claude | AI provider (configurable) |
-| OSV.dev API | Open-source vulnerability database |
-| HTML / CSS / JS | Frontend (no framework) |
+https://github.com/ommsawant/Autopsy-Ai-Amd
+
+---
+
+ Acknowledgements
+
+- AMD Developer Cloud
+- AMD Instinct™ MI300X
+- ROCm™ Platform
+- Hugging Face
+- Qwen Team
+- FastAPI
+- React
+
+---
+
+ Repository Intelligence Powered by AMD Accelerated AI
+ 
